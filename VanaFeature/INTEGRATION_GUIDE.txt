@@ -1,0 +1,39 @@
+VANA Chat Integration Guide
+==========================
+
+To fully integrate the VANA Chat AI into your app, follow these steps:
+
+1. Add the Route in MainActivity.kt:
+-----------------------------------
+In your NavHost definition (around line 90 in MainActivity.kt), add the following route:
+
+    composable("vana_chat") {
+        VanaChatScreen(
+            onBack = { navController.popBackStack() }
+        )
+    }
+
+2. Add a Button to HomeScreen:
+-----------------------------
+In HomeScreen.kt, you can add a FloatingActionButton or a Button in the TopAppBar to open the chat:
+
+    FloatingActionButton(
+        onClick = { navController.navigate("vana_chat") },
+        containerColor = Color(0xFF2E7D32)
+    ) {
+        Icon(Icons.Default.Chat, contentDescription = "Chat with VANA")
+    }
+
+3. Update your Gemini API Key:
+-----------------------------
+In VanaViewModel.kt (and potentially in VanaAnalyzer.kt if you want it to work globally),
+replace "REPLACE_WITH_YOUR_KEY" with your actual Gemini API key from
+https://aistudio.google.com/
+
+4. Recompile:
+-------------
+If you are using a tool like Android Studio, just build the project.
+If you are modding the APK directly, you will need to compile these Kotlin files
+to DEX/Smali and inject them into the smali folder.
+
+VANA is now ready to talk!
